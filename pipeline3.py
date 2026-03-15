@@ -4,6 +4,14 @@ import geodata
 
 import rasterio
 
+import os
+print(os.getcwd())
+
+import os
+
+# Set working directory to where the script is located
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 df_data = pd.read_csv("./data.csv")
 
 #df_data
@@ -433,7 +441,14 @@ df_monthly = df_monthly[['deviceId', 'year', 'month', 'prediction']]
 # -----------------------------
 # 5. Save CSV
 # -----------------------------
-df_monthly.to_csv("pipeline_sub.csv", index=False)
+
+output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pipeline_sub.csv")
+df_monthly.to_csv(output_path, index=False)
+print("CSV saved at:", output_path)
+#df_monthly.to_csv("pipeline_sub.csv", index=False)
+
+
+print("Saving CSV to:", os.path.join(os.getcwd(), "pipeline_sub.csv"))
 
 print(df_monthly.head())
 
